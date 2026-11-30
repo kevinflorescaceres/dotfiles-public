@@ -49,7 +49,7 @@
     "ponytail@ponytail": false,
     "superpowers@claude-plugins-official": true,
     "context7@claude-plugins-official": true,
-    "impeccable@impeccable": true
+    "impeccable@impeccable": false
   },
   "extraKnownMarketplaces": {
     "ponytail": {
@@ -146,6 +146,9 @@
       "Bash(cap *)",
       "Bash(bundle exec cap *)",
       "Bash(bundle exec rake custom:deploy*)",
+      "Bash(kamal *)",
+      "Bash(*kamal *)",
+      "Bash(bundle exec kamal *)",
       "Bash(git * push*)",
       "Bash(gp)",
       "Bash(gp *)",

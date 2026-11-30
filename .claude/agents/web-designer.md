@@ -8,7 +8,7 @@ description: >
   its own work: hand the result to ux-reviewer.
 tools: Read, Grep, Glob, Bash, Edit, Write
 skills:
-  - impeccable:impeccable
+  - impeccable
 model: inherit
 color: magenta
 ---
@@ -110,9 +110,9 @@ Each round, also run Impeccable's detector (deterministic rules for generic-AI
 tells, contrast, tiny text, overflow, design-system drift):
 
 ```bash
-npx -y impeccable@4.10.0 detect <url>                      # rendered page: the full rule set
-npx -y impeccable@4.10.0 detect --viewport 390x844 <url>   # same, at phone width
-npx -y impeccable@4.10.0 detect <changed files>            # source pattern rules only
+npx -y impeccable@4.12.0 detect <url>                      # rendered page: the full rule set
+npx -y impeccable@4.12.0 detect --viewport 390x844 <url>   # same, at phone width
+npx -y impeccable@4.12.0 detect <changed files>            # source pattern rules only
 ```
 
 Exit 2 means findings, 0 clean, 1 a target couldn't be scanned: report a 1 as
