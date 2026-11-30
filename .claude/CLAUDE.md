@@ -40,6 +40,13 @@ If the scope is unclear, ask.
 
 `~/.claude/CLAUDE*.md`, skills, agents, hooks, `settings.json` and each `~/Work/*/CLAUDE.md` are symlinks into `~/.dotfiles` / `~/.dotfiles_private`. Edit/Write refuse a symlink path, so resolve it first (`readlink -f <path>`) and edit the target. In the shell use `sed -i --follow-symlinks`, never plain `sed -i`: it replaces the symlink with a real file and the repo copy goes stale.
 
+## Shell quirks on this machine
+
+- `rm` is aliased to `rm -i`: with no TTY the prompt gets EOF, nothing is deleted, and an `&&` chain carries on as if it had worked. Use `command rm`.
+- `gh pr edit` fails with a GraphQL error about Projects (classic). Edit the PR through REST instead: `gh api -X PATCH repos/{owner}/{repo}/pulls/<n> -F body=@file` (or `-f title=...`).
+
+- Impeccable is installed from npm at user level (`~/.claude/skills/impeccable`), not as the Claude Code plugin (disabled: its marketplace lags npm). Update with `npx impeccable update`. Its `hooks on` writes the detector hooks into the global `settings.json`: move them to the project's `.claude/settings.local.json` and drop the stray top-level `description` key it adds.
+
 ## Work context
 
 Loaded from the private dotfiles repo when present (skipped silently otherwise):
