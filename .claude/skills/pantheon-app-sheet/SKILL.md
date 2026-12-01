@@ -29,7 +29,7 @@ Read whatever the stack has; any stack is possible.
 
 - **Manifests and runtime:** `Gemfile`/`Gemfile.lock`/`.ruby-version`, `package.json` (incl. `engines`)/lockfile/`.nvmrc`, `requirements.txt`/`pyproject.toml`/`runtime.txt`/`.python-version`, `go.mod`, `.tool-versions`.
 - **App config:** Rails `config/` (`database.yml`, `environments/production.rb`, `recurring.yml`, `storage.yml`, `cable.yml`), `wsgi.py`/`asgi.py`, `.env.example`.
-- **Packaging and platform:** `Procfile`, `Dockerfile`, `docker-compose.yml`, `config/deploy.yml`, `fly.toml`, `render.yaml`, `koyeb.yaml`, `app.json`, `vercel.json`, `netlify.toml`, `wrangler.toml`, `CNAME` (any folder), `.github/workflows/`.
+- **Packaging and platform:** `Procfile`, `Dockerfile`, `docker-compose.yml`, `config/deploy.yml`, `fly.toml`, `render.yaml`, `koyeb.yaml`, `app.json`, `vercel.json`, `netlify.toml`, `wrangler.toml`/`wrangler.json`/`wrangler.jsonc`, `.assetsignore`, `CNAME` (any folder), `.github/workflows/`.
 - **Git:** `git remote -v`, and `git log --oneline -30`; commit messages often name the platform or domain.
 - **Git state:** `git status -sb`. If there are uncommitted changes or unpushed commits, say so in "Problemas conocidos": the sheet then describes code other machines don't have.
 
@@ -37,8 +37,10 @@ Read whatever the stack has; any stack is possible.
 
 Deployment truth lives outside the code. Check it with read-only commands, and skip any that aren't installed or authenticated (say which):
 
-- Each domain found (README, canonical/og tags, `CNAME`, config): `dig +short <domain>` and `curl -sI -m 10 https://<domain>`. Record whether it resolves and the HTTP status.
+- Each domain found (README, canonical/og tags, `CNAME`, config): `getent hosts <domain>` (or `dig +short` where installed; it isn't on Kevin's WSL) and `curl -sI -m 10 https://<domain>`. Record whether it resolves and the HTTP status.
 - GitHub Pages: `gh api repos/<owner>/<repo>/pages`.
+- Deploys triggered by a push (Cloudflare Workers Builds or Pages, Vercel, Netlify, Render): `gh api repos/<owner>/<repo>/commits/<sha>/check-runs --jq '.check_runs[].name'` on the latest commit of the default branch. A platform's check there means every push to that branch deploys, even with no config file in the repo.
+- Static sites served from the repo root (e.g. a Worker with no `wrangler` config): `curl` a few non-site files (`CLAUDE.md`, `README.md`, `.gitignore`). A 200 means the repo itself is public on the site; record it in "Problemas conocidos".
 - Platform CLIs when the repo points to one: `fly status`, `koyeb service list`, `render services`, etc.
 
 Note what you checked and when, e.g. "no resolvía al AAAA-MM-DD".
