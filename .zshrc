@@ -5,6 +5,12 @@ typeset -U path PATH
 [ -d "$HOME/.local/bin" ] && PATH="$HOME/.local/bin:$PATH"
 [ -d "$HOME/bin" ] && PATH="$HOME/bin:$PATH"
 
+# Ruby through rbenv; rvm's /etc/profile.d/rvm.sh is disabled so they don't fight over PATH
+if [ -d "$HOME/.rbenv" ]; then
+  PATH="$HOME/.rbenv/bin:$PATH"
+  eval "$(rbenv init - zsh)"
+fi
+
 # Path to your Oh My Zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 
