@@ -1,86 +1,12 @@
 {
-  "autoMode": {
-    "environment": [
-      "$defaults",
-      "**Primary use of Claude Code**: software development. Solo developer: personal and freelance projects, each its own repo under ~/code. Project specifics (clients, buckets, domains, deploy targets) live in each repo's CLAUDE.md",
-      "**Source control**: github.com/kevinflorescaceres and every repo under it, private unless the repo says otherwise",
-      "**Sensitive remote targets**: any VPS, host or environment a project deploys to (Kamal, Capistrano, etc.) counts as production"
-    ]
+  "env": {
+    "IMPECCABLE_NO_TELEMETRY": "1"
   },
-  "model": "opus",
-  "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true,
   "attribution": {
     "commit": "",
     "pr": ""
   },
-  "statusLine": {
-    "type": "command",
-    "command": "~/.claude/statusline.sh"
-  },
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash|mcp__.*Atlassian.*__execute.*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/block-pr-merge.sh",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "Edit|Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/rubocop-check.sh",
-            "timeout": 90,
-            "statusMessage": "rubocop"
-          }
-        ]
-      }
-    ]
-  },
-  "enabledPlugins": {
-    "ponytail@ponytail": false,
-    "superpowers@claude-plugins-official": true,
-    "context7@claude-plugins-official": true,
-    "impeccable@impeccable": false
-  },
-  "extraKnownMarketplaces": {
-    "ponytail": {
-      "source": {
-        "source": "github",
-        "repo": "DietrichGebert/ponytail"
-      }
-    },
-    "impeccable": {
-      "source": {
-        "source": "github",
-        "repo": "pbakaus/impeccable",
-        "ref": "skill-v4.10.0"
-      }
-    }
-  },
-  "env": {
-    "IMPECCABLE_NO_TELEMETRY": "1"
-  },
-  "disableClaudeAiConnectors": true,
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "effortLevel": "medium"
-    }
-  },
-  "awaySummaryEnabled": false,
-  "tui": "fullscreen",
-  "skipWorkflowUsageWarning": true,
-  "theme": "auto",
   "permissions": {
-    "defaultMode": "auto",
     "allow": [
       "Bash(bundle exec rspec *)",
       "Bash(DISABLE_SPRING=1 bundle exec rspec *)",
@@ -138,6 +64,16 @@
       "mcp__obsidian__obsidian_append_content",
       "mcp__obsidian__obsidian_patch_content"
     ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Read(**/.env.*.local)",
+      "Read(**/.env.production)",
+      "Read(**/.env.development)",
+      "Read(**/config/master.key)",
+      "Read(**/config/credentials/*.key)",
+      "mcp__claude_ai_Atlassian_MCP__executeDestructive"
+    ],
     "ask": [
       "Bash(git push *)",
       "Bash(git push)",
@@ -173,17 +109,10 @@
       "mcp__claude_ai_Atlassian__createIssueLink",
       "mcp__claude_ai_Atlassian_MCP__executeWrite"
     ],
-    "deny": [
-      "Read(**/.env)",
-      "Read(**/.env.local)",
-      "Read(**/.env.*.local)",
-      "Read(**/.env.production)",
-      "Read(**/.env.development)",
-      "Read(**/config/master.key)",
-      "Read(**/config/credentials/*.key)",
-      "mcp__claude_ai_Atlassian_MCP__executeDestructive"
-    ]
+    "defaultMode": "auto"
   },
+  "model": "opus",
+  "disableClaudeAiConnectors": true,
   "skillOverrides": {
     "artifact-design": "name-only",
     "artifact-capabilities": "name-only",
@@ -215,6 +144,114 @@
     "superpowers:executing-plans": "user-invocable-only",
     "superpowers:subagent-driven-development": "user-invocable-only",
     "superpowers:test-driven-development": "user-invocable-only",
-    "superpowers:using-git-worktrees": "user-invocable-only"
+    "superpowers:using-git-worktrees": "user-invocable-only",
+    "anthropic-skills:built-in-browser": "off",
+    "anthropic-skills:chrome-browser": "off",
+    "anthropic-skills:computer-use": "off",
+    "anthropic-skills:google-workspace": "off",
+    "anthropic-skills:deep-research": "name-only",
+    "anthropic-skills:separar-hechos-de-supuestos": "name-only"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|mcp__.*Atlassian.*__execute.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/block-pr-merge.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/rubocop-check.sh",
+            "timeout": 90,
+            "statusMessage": "rubocop"
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.sh"
+  },
+  "enabledPlugins": {
+    "ponytail@ponytail": false,
+    "superpowers@claude-plugins-official": true,
+    "context7@claude-plugins-official": false,
+    "impeccable@impeccable": false,
+    "data@synced": false,
+    "productivity@synced": false,
+    "cowork-plugin-management@synced": false
+  },
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "impeccable": {
+      "source": {
+        "source": "github",
+        "repo": "pbakaus/impeccable",
+        "ref": "skill-v4.10.0"
+      }
+    }
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "medium",
+      "autoCompactWindow": "auto"
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-1": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
+    }
+  },
+  "awaySummaryEnabled": false,
+  "tui": "fullscreen",
+  "skipWorkflowUsageWarning": true,
+  "theme": "auto",
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": true,
+  "autoMode": {
+    "environment": [
+      "$defaults",
+      "**Primary use of Claude Code**: software development. Solo developer: personal and freelance projects, each its own repo under ~/code. Project specifics (clients, buckets, domains, deploy targets) live in each repo's CLAUDE.md",
+      "**Source control**: github.com/kevinflorescaceres and every repo under it, private unless the repo says otherwise",
+      "**Sensitive remote targets**: any VPS, host or environment a project deploys to (Kamal, Capistrano, etc.) counts as production"
+    ]
   }
 }
