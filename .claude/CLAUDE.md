@@ -38,11 +38,11 @@ When I ask to remember a rule or preference, or you'd save a correction as memor
 
 If the scope is unclear, ask.
 
-`~/.claude/CLAUDE*.md`, skills, agents, hooks, `settings.json` and each `~/Work/*/CLAUDE.md` are symlinks into `~/.dotfiles` / `~/.dotfiles_private`. Edit/Write refuse a symlink path, so resolve it first (`readlink -f <path>`) and edit the target. In the shell use `sed -i --follow-symlinks`, never plain `sed -i`: it replaces the symlink with a real file and the repo copy goes stale.
+`~/.claude/CLAUDE*.md`, `settings.json` and each `~/Work/*/CLAUDE.md` are symlinks into `~/.dotfiles` / `~/.dotfiles_private`. Skills, agents and hooks under `~/.claude` may be real directories (they are on the WSL machine): check with `readlink` before assuming. Edit/Write refuse a symlink path, so resolve it first (`readlink -f <path>`) and edit the target. In the shell use `sed -i --follow-symlinks`, never plain `sed -i`: it replaces the symlink with a real file and the repo copy goes stale.
 
 ## Shell quirks on this machine
 
-- `rm` is aliased to `rm -i`: with no TTY the prompt gets EOF, nothing is deleted, and an `&&` chain carries on as if it had worked. Use `command rm`.
+- `rm`, `cp` and `mv` are aliased to `-i`: with no TTY the prompt gets EOF, nothing happens, and an `&&` chain carries on as if it had worked. Use `command rm` / `command cp` / `command mv`.
 - `gh pr edit` fails with a GraphQL error about Projects (classic). Edit the PR through REST instead: `gh api -X PATCH repos/{owner}/{repo}/pulls/<n> -F body=@file` (or `-f title=...`).
 
 - Impeccable is installed from npm at user level (`~/.claude/skills/impeccable`), not as the Claude Code plugin (disabled: its marketplace lags npm). Update with `npx impeccable update`. Its `hooks on` writes the detector hooks into the global `settings.json`: move them to the project's `.claude/settings.local.json` and drop the stray top-level `description` key it adds.
