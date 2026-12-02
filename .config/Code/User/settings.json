@@ -113,5 +113,5 @@
   { "pattern": "state=\\[FULFILLED\\]", "foreground": "#2ecc71" },
   { "pattern": "state=\\[CLOSED\\]", "foreground": "#e74c3c" }
 ],
-"chat.disableAIFeatures": true
+"chat.disableAIFeatures": false
 }
