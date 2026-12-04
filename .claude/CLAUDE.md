@@ -47,6 +47,14 @@ If the scope is unclear, ask.
 
 - Impeccable is installed from npm at user level (`~/.claude/skills/impeccable`), not as the Claude Code plugin (disabled: its marketplace lags npm). Update with `npx impeccable update`. Its `hooks on` writes the detector hooks into the global `settings.json`: move them to the project's `.claude/settings.local.json` and drop the stray top-level `description` key it adds.
 
+## Command output
+
+Output that enters the conversation is re-sent on every later turn, so keep it small.
+
+- When you ask me to run a command with `! <command>`, pipe it through a filter by default: `| tail -n 50`, `| head -n 50`, `| grep -n <pattern>` (add `2>&1` when errors go to stderr). Pick the filter that keeps the part you need: `tail` for test runs and builds, `grep` for logs, `head` for listings.
+- Same for your own Bash calls: filter noisy output (test suites, logs, installs, long listings) instead of dumping it.
+- Skip the filter only when you need the whole output (a short command, a file or diff you must read entirely, a stack trace whose position you can't predict), and say why in one line.
+
 ## Work context
 
 Loaded from the private dotfiles repo when present (skipped silently otherwise):
